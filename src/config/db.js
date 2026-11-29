@@ -9,9 +9,9 @@ function connectDB() {
         console.log("Database connected successfully");
  })
  .catch(err => {
-        console.log("Error connecting to DB")
+        console.error("Error connecting to DB",err.message)
     process.exit(1);
-    })
+    });
 
 }
 
