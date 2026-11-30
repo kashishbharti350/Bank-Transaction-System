@@ -18,9 +18,13 @@ async function registerUserController(req, res) {
         email, name, password })
 
     const token = jwt.sign({userId: User._id}, process.env.JWT_SECRET, { expiresIn: "3d" })
-    res.cookie("token", token, { httpOnly: true, maxAge: 3 * 24 * 60 * 60 * 1000 })
+    res.cookie("token", token,)
+    res.status(201).json({
+        user:{
+            _id:user._id,
+            email:user.email,
+            name:user.name
+        },token
+     })
 
     }
-module.exports={
-    userRegisterController
-}
