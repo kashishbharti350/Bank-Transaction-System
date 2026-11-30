@@ -1,11 +1,9 @@
-const express = require("express")
+const express = require('express')
+const authController = require("../controllers/auth.controller")
 
-const authRoutes = require("./routes/auth.routes")
+const router = express.Router()
 
+router.post("/register", authController.userRegisterController)
 
-const app = express();
+module.exports=router
 
-
-app.use("/api/auth",authRouter);
-
-module.exports = app

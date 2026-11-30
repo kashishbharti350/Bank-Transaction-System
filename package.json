@@ -21,8 +21,10 @@
   },
   "homepage": "https://github.com/kashishbharti350/Bank-Transaction-System#readme",
   "dependencies": {
+    "cookieparser": "^0.1.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.1"
   }
 }
