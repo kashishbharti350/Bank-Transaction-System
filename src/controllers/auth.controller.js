@@ -11,14 +11,16 @@ async function registerUserController(req, res) {
 
     if (isExists) {
         return res.status(422).json({ 
-            message: "User already exists",status:"failed" })
+            message: "User already exists",
+            status:"failed" });
     }
 
     const User = await userModel.create({ 
-        email, name, password })
+        email, name, password });
 
-    const token = jwt.sign({userId: User._id}, process.env.JWT_SECRET, { expiresIn: "3d" })
-    res.cookie("token", token,)
+
+    const token = jwt.sign({userId: User._id}, process.env.JWT_SECRET, { expiresIn: "3d" });
+    res.cookie("token", token);
     res.status(201).json({
         user:{
             _id:user._id,
@@ -27,4 +29,7 @@ async function registerUserController(req, res) {
         },token
      })
 
+    }
+    module.exports = {
+        registerUserController
     }
