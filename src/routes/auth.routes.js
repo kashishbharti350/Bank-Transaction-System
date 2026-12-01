@@ -10,5 +10,4 @@ const router = express.Router()
 router.post("/register", authController.registerUserController)
 
 
-
 module.exports = router

@@ -8,6 +8,7 @@ async function registerUserController(req, res) {
     const isExists = await userModel.findOne({ 
         email:email
      })
+     
 
     if (isExists) {
         return res.status(422).json({ 
