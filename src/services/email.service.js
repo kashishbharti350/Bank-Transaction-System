@@ -21,7 +21,7 @@ transporter.verify((error, success) => {
   }
 });
 
-// Send email
+//  function to send email
 const sendEmail = async (to, subject, text, html) => {
   const info = await transporter.sendMail({
     from: `"Bank Transaction System" <${process.env.EMAIL_USER}>`,
