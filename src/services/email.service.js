@@ -12,7 +12,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-// Verify the connection configuration
+// Verify email connection
 transporter.verify((error, success) => {
   if (error) {
     console.error('Error connecting to email server:', error);
@@ -21,30 +21,40 @@ transporter.verify((error, success) => {
   }
 });
 
-// Function to send email
+// Send email
 const sendEmail = async (to, subject, text, html) => {
-  try {
-    const info = await transporter.sendMail({
-      from: `"Bank Transaction System" <${process.env.EMAIL_USER}>`, // sender address
-      to, // list of receivers
-      subject, // Subject line
-      text, // plain text body
-      html, // html body
-    });
+  const info = await transporter.sendMail({
+    from: `"Bank Transaction System" <${process.env.EMAIL_USER}>`,
+    to,
+    subject,
+    text,
+    html,
+  });
 
-    console.log('Message sent: %s', info.messageId);
-    console.log('Preview URL: %s', nodemailer.getTestMessageUrl(info));
-  } catch (error) {
-    console.error('Error sending email:', error);
-  }
+  console.log('Message sent:', info.messageId);
+  return info;
 };
 
-async function sendRegisterationEmail(userEmail, name) {
-    const subject = 'Welcome to Our Service!';
-    const text = `Hello ${name},\n\nThank you for registering with our service! We're excited to have you on board.\n\nBest regards,\nThe Team`;
-    const html = `<p>Hello ${name},</p><p>Thank you for registering with our service! We're excited to have you on board.</p><p>Best regards,<br>The Team</p>`;
+// Send registration email
+async function sendRegistrationEmail(userEmail, name) {
+  const subject = 'Welcome to Bank Transaction System!';
+  const text = `Hello ${name},
 
-    await sendEmail(userEmail, subject, text, html);
+Thank you for registering with our service!
+
+Best regards,
+Bank Transaction System`;
+
+  const html = `
+    <p>Hello ${name},</p>
+    <p>Thank you for registering with our service!</p>
+    <p>Best regards,<br>Bank Transaction System</p>
+  `;
+
+  return await sendEmail(userEmail, subject, text, html);
 }
 
-module.exports = sendEmail;
+module.exports = {
+  sendEmail,
+  sendRegistrationEmail,
+};
