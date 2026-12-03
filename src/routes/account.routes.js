@@ -1,5 +1,6 @@
 const express = require("express")
 const authMiddleware = require("../middleware/auth.middleware")
+const accountController = require("../controllers/account.controller")
 
 
 const router = express.Router()
@@ -14,7 +15,7 @@ const router = express.Router()
  * -request
  */
 
-router.post("/",authMiddleware.authMiddleware,accountController)
+router.post("/",authMiddleware.authMiddleware,accountController.createAccountController)
 
 
 
