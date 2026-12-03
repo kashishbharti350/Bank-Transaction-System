@@ -1,19 +1,22 @@
 const express = require("express")
-const cookieParser = require("cookie-parser")
+const authMiddleware = require("../middleware/auth.middleware")
 
 
-
-const app = express()
-
-
-app.use(express.json())
-app.use(cookieParser())
+const router = express.Router()
 
 
 
 
+/**
+ * -post /api/account/create
+ * -create a new account for the authenticated user
+ * -requires authentication
+ * -request
+ */
 
-app.use("/api/auth",authRouter)
-app.use("api/account",accountRouter)
+router.post("/",authMiddleware.authMiddleware,accountController)
+
+
+
 
 module.exports = app
