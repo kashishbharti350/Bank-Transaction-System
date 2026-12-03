@@ -6,6 +6,7 @@ const accountSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
          ref: 'user',
          required:[true, "Account must be associated with a user"]
+         index:true
         },
         status:{
             enum:{
@@ -19,6 +20,10 @@ const accountSchema = new mongoose.Schema({
             }},
             timestamps:true
         });
+
+        const accountModel = mongoose.model('account', accountSchema);
+
+        module.exports = accountModel;  
           
              
       
