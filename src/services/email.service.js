@@ -54,7 +54,33 @@ Bank Transaction System`;
   return await sendEmail(userEmail, subject, text, html);
 }
 
+async function sendTransactionEmail(userEmail, name, amount, toAccount) {
+  const subject = 'Transaction Successful';
+  const text = `Hello ${name},\n\nYour transaction of $${amount} to account ${toAccount} has been completed successfully.\n\nBest regards,\nBank Transaction System`;
+  const html = `
+    <p>Hello ${name},</p>
+    <p>Your transaction of $${amount} to account ${toAccount} has been completed successfully.</p>
+    <p>Best regards,<br>Bank Transaction System</p>
+  `;
+
+  return await sendEmail(userEmail, subject, text, html);
+}
+
+async function sendTransactionFailureEmail(userEmail, name, amount, toAccount) {
+  const subject = 'Transaction Failed';
+  const text = `Hello ${name},\n\nYour transaction of $${amount} to account ${toAccount} has failed. Please try again later.\n\nBest regards,\nBank Transaction System`;
+  const html = `  
+    <p>Hello ${name},</p>
+    <p>Your transaction of $${amount} to account ${toAccount} has failed. Please try again later.</p>
+    <p>Best regards,<br>Bank Transaction System</p>
+  `;
+
+  return await sendEmail(userEmail, subject, text, html);
+}
+
 module.exports = {
   sendEmail,
   sendRegistrationEmail,
+  sendTransactionEmail,
+  sendTransactionFailureEmail,
 };
