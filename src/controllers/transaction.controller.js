@@ -10,7 +10,7 @@ const mongoose = require("mongoose")
      * 1. Validate request
      * 2. Validate idempotency key
      * 3. Check account status
-     * 4. Derive sender balance from ledger(segregation pipeline)
+     * 4. Derive sender balance from ledger
      * 5. Create transaction (PENDING)
      * 6. Create DEBIT ledger entry
      * 7. Create CREDIT ledger entry
@@ -19,9 +19,7 @@ const mongoose = require("mongoose")
      * 10. Send email notification
  */
 
-
 async function createTransaction(req, res) {
-    
 
     /**
      * 1. Validate request
