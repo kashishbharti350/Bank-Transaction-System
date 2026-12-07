@@ -1,5 +1,6 @@
 # 🏦 Bank Transaction System
 
+
 An advanced backend development project built using **Node.js and Express.js**, inspired by the Advanced Backend Project tutorial by Sheryians Coding School.
 
 This project focuses on understanding how real-world banking systems work behind the scenes, including backend architecture, API development, database integration, and transaction management.
@@ -30,7 +31,9 @@ The goal is to develop a structured and scalable backend while learning how to h
 
 ## 📁 Project Structure
 
+
 The project follows a modular backend structure to keep the code organized and maintainable.
+
 
 ```text
 Bank-Transaction-System/
@@ -43,6 +46,7 @@ Bank-Transaction-System/
 ├── .gitignore
 └── README.md
 ```
+
 
 *The structure will evolve as the project develops.*
 
