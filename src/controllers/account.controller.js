@@ -37,6 +37,7 @@ async function getAccountBalanceController(req, res) {
             message: "Account not found"
         })
     }
+    
 
     const balance = await account.getBalance();
 
